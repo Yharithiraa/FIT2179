@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Malaysia Under Water</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+
+        <img src="malaysia_flag.jpeg"
+            alt="Malaysia Flag"
+            class="flag">
+
+        <h1>Malaysia Under Water</h1>
+
+        <h2>Understanding the Growing Impact of Floods</h2>
+
+        <p class="subtitle">
+            Exploring flood distribution, rainfall trends, economic losses
+            and affected communities across Malaysia.
+        </p>
+
+    </header>
+
+    <section class="intro">
+        <h2>Introduction</h2>
+
+        <p>
+            Flooding remains one of Malaysia’s most significant natural hazards.
+            Heavy monsoon rainfall, rapid urbanisation, river overflow and climate
+            variability contribute to increasingly frequent flood events across
+            many states. These disasters disrupt livelihoods, damage infrastructure
+            and generate substantial economic losses.
+        </p>
+
+        <p>
+            This visualisation presents a comprehensive overview of flood impacts
+            using multiple interactive charts. Users can compare rainfall patterns,
+            investigate flood hotspots, examine evacuation trends and evaluate the
+            effectiveness of mitigation efforts throughout Malaysia.
+        </p>
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>RM 399M</h3>
+                <p>Highest Economic Loss</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>75,000</h3>
+                <p>Maximum Evacuees</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>22</h3>
+                <p>Peak Flood Events</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>18</h3>
+                <p>Mitigation Projects</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+
+        <h2>Flood Dashboard</h2>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Economic Loss Ranking</h3>
+                <div id="chart1"></div>
+            </div>
+
+            <div class="card">
+                <h3>Rainfall Trends Over Time</h3>
+                <div id="chart2"></div>
+            </div>
+
+            <div class="card">
+                <h3>Flood Events vs Economic Loss</h3>
+                <div id="chart3"></div>
+            </div>
+
+            <div class="card">
+                <h3>Flood Events Heatmap</h3>
+                <div id="chart4"></div>
+            </div>
+
+            <div class="card">
+                <h3>Flood Risk Comparison</h3>
+                <div id="chart5"></div>
+            </div>
+
+            <div class="card">
+                <h3>Rainfall vs Evacuees</h3>
+                <div id="chart6"></div>
+            </div>
+
+            <div class="card">
+                <h3>Economic Damage</h3>
+                <div id="chart7"></div>
+            </div>
+
+            <div class="card">
+                <h3>Total Evacuees Over Time</h3>
+                <div id="chart8"></div>
+            </div>
+
+            <div class="card">
+                <h3>2021 vs 2024 Economic Loss</h3>
+                <div id="chart9"></div>
+            </div>
+
+            <div class="card">
+                <h3>Mitigation Projects by State</h3>
+                <div id="chart10"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="conclusion">
+
+        <h2>Conclusion</h2>
+
+        <p>
+            Together, these visualisations provide a multidimensional perspective
+            on flood impacts across Malaysia. By combining economic, environmental
+            and social indicators, users can better understand regional flood
+            vulnerability and identify areas requiring greater resilience planning
+            and mitigation investment.
+        </p>
+
+    </section>
+
+    <script>
+
+        vegaEmbed('#chart1', 'chart1.json',{
+            actions:false,
+            renderer: "svg"
+        });
+        vegaEmbed('#chart2', 'chart2.json',{
+            actions:false,
+            renderer: "svg"
+        });
+        vegaEmbed('#chart3', 'chart3.json',{
+            actions:false,
+            renderer: "svg"
+        });
+        vegaEmbed('#chart4', 'chart4.json',{
+            actions:false,
+            renderer: "svg"
+        });
+        vegaEmbed('#chart5', 'chart5.json',{
+            actions:false,
+            renderer: "svg"
+        });
+        vegaEmbed('#chart6', 'chart6.json',{
+            actions:false,
+            renderer: "svg"
+        });
+        vegaEmbed('#chart7', 'chart7.json',{
+            actions:false,
+            renderer: "svg"
+        });
+        vegaEmbed('#chart8', 'chart8.json',{
+            actions:false,
+            renderer: "svg"
+        });
+        vegaEmbed('#chart9', 'chart9.json',{
+            actions:false,
+            renderer: "svg"
+        });
+        vegaEmbed('#chart10', 'chart10.json',{
+            actions:false,
+            renderer: "svg"
+        });
+
+    </script>
+
+</body>
+
+</html>

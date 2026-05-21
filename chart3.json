@@ -1,0 +1,50 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "title": "Flood Events vs Economic Loss",
+
+  "width": "container",
+  "height": 300,
+
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+
+  "data": {
+    "url": "flood_data.csv"
+  },
+
+  "mark": {
+    "type": "circle",
+    "opacity": 0.8
+  },
+
+  "encoding": {
+
+    "x": {
+      "field": "FloodEvents",
+      "type": "quantitative",
+      "title": "Number of Flood Events"
+    },
+
+    "y": {
+      "field": "EconomicLoss",
+      "type": "quantitative",
+      "title": "Economic Loss (RM Million)"
+    },
+
+    "size": {
+      "field": "Evacuees",
+      "type": "quantitative",
+      "title": "Evacuees"
+    },
+
+    "color": {
+      "field": "State",
+      "type": "nominal"
+    },
+
+    "tooltip": true
+  }
+}

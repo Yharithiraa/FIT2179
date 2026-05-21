@@ -1,0 +1,69 @@
+{
+  "$schema":"https://vega.github.io/schema/vega-lite/v5.json",
+
+  "title":"Mitigation Projects by State",
+
+  "width": "container",
+  "height": 300,
+
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+
+  "data":{"url":"flood_data.csv"},
+
+  "transform":[
+    {
+      "aggregate":[
+        {"op":"mean","field":"MitigationProjects","as":"Projects"},
+        {"op":"mean","field":"EconomicLoss","as":"Loss"},
+        {"op":"mean","field":"UrbanPercent","as":"Urban"}
+      ],
+      "groupby":["State"]
+    }
+  ],
+
+  "mark":{
+    "type":"circle",
+    "opacity":0.8,
+    "stroke":"white",
+    "strokeWidth":1
+  },
+
+  "encoding":{
+
+    "x":{
+      "field":"Urban",
+      "type":"quantitative",
+      "title":"Urban Population (%)"
+    },
+
+    "y":{
+      "field":"Loss",
+      "type":"quantitative",
+      "title":"Economic Loss"
+    },
+
+    "size":{
+      "field":"Projects",
+      "type":"quantitative",
+      "scale":{
+        "range":[200,3000]
+      },
+      "legend":null
+    },
+
+    "color":{
+      "field":"State",
+      "type":"nominal"
+    },
+
+    "tooltip":[
+      {"field":"State"},
+      {"field":"Projects"},
+      {"field":"Loss"},
+      {"field":"Urban"}
+    ]
+  }
+}

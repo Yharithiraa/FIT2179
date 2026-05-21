@@ -1,0 +1,119 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "title": {
+    "text": "Malaysia Flood Hotspots",
+    "fontSize": 20
+  },
+
+  "width": "container",
+  "height": 300,
+
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "projection": {
+    "type": "mercator",
+    "center": [109, 4],
+    "scale": 990
+  },
+
+  "layer": [
+
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/vega/vega-datasets/master/data/world-110m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e8eef5",
+        "stroke": "#999",
+        "strokeWidth": 0.5
+      }
+    },
+
+    {
+      "data": {
+        "url": "flood_data.csv"
+      },
+
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "EconomicLoss",
+              "as": "TotalLoss"
+            }
+          ],
+
+          "groupby": [
+            "State",
+            "Latitude",
+            "Longitude"
+          ]
+        }
+      ],
+
+      "mark": {
+        "type": "circle",
+        "opacity": 0.85,
+        "stroke": "white",
+        "strokeWidth": 2
+      },
+
+      "encoding": {
+
+        "longitude": {
+          "field": "Longitude",
+          "type": "quantitative"
+        },
+
+        "latitude": {
+          "field": "Latitude",
+          "type": "quantitative"
+        },
+
+        "size": {
+          "field": "TotalLoss",
+          "type": "quantitative",
+          "scale": {
+            "range": [300, 2500]
+          },
+          "legend":{
+            "title": "Economic Loss",
+            "values": [250, 300, 350, 400]
+          }
+        },
+
+        "color": {
+          "field": "TotalLoss",
+          "type": "quantitative",
+          "scale": {
+            "scheme": "reds"
+          },
+          "title": "Economic Loss"
+        },
+
+        "tooltip": [
+          {
+            "field": "State",
+            "type": "nominal"
+          },
+          {
+            "field": "TotalLoss",
+            "type": "quantitative",
+            "title": "Total Economic Loss"
+          }
+        ]
+      }
+    }
+
+  ]
+}

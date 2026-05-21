@@ -1,0 +1,53 @@
+{
+  "$schema":"https://vega.github.io/schema/vega-lite/v5.json",
+
+  "title":"2021 vs 2024 Economic Loss",
+
+  "width": "container",
+  "height": 300,
+
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+
+  "data":{"url":"flood_data.csv"},
+
+  "transform":[
+    {
+      "filter":"datum.Year==2021 || datum.Year==2024"
+    }
+  ],
+
+  "mark":{
+    "type":"point",
+    "filled":true,
+    "size":120
+  },
+
+  "encoding":{
+
+    "x":{
+      "field":"EconomicLoss",
+      "type":"quantitative",
+      "title":"Economic Loss (RM Million)"
+    },
+
+    "y":{
+      "field":"State",
+      "type":"nominal",
+      "sort":"-x"
+    },
+
+    "color":{
+      "field":"Year",
+      "type":"nominal"
+    },
+
+    "tooltip":[
+      {"field":"State"},
+      {"field":"Year"},
+      {"field":"EconomicLoss"}
+    ]
+  }
+}

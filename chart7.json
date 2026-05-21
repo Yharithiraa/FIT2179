@@ -1,0 +1,63 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "title": "Economic Damage by State",
+
+  "width": "container",
+  "height": 300,
+
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+
+  "data": {
+    "url": "flood_data.csv"
+  },
+
+  "transform": [
+    {
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "EconomicLoss",
+          "as": "TotalLoss"
+        }
+      ],
+      "groupby": ["State"]
+    }
+  ],
+
+  "mark": {
+    "type": "bar",
+    "cornerRadiusTopRight": 4,
+    "cornerRadiusBottomRight": 4
+  },
+
+  "encoding": {
+    "y": {
+      "field": "State",
+      "type": "nominal",
+      "sort": "-x"
+    },
+
+    "x": {
+      "field": "TotalLoss",
+      "type": "quantitative",
+      "title": "Economic Loss"
+    },
+
+    "color": {
+      "field": "TotalLoss",
+      "type": "quantitative",
+      "scale": {
+        "scheme": "oranges"
+      }
+    },
+
+    "tooltip": true
+  },
+
+  "width": 450,
+  "height": 250
+}

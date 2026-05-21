@@ -1,0 +1,61 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "title": "Economic Loss Ranking",
+
+  "width": "container",
+  "height": 300,
+
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+
+  "data": {
+    "url": "flood_data.csv"
+  },
+
+  "transform": [
+    {
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "EconomicLoss",
+          "as": "Loss"
+        }
+      ],
+      "groupby": ["State"]
+    }
+  ],
+
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 4
+  },
+
+  "encoding": {
+
+    "y": {
+      "field": "State",
+      "type": "nominal",
+      "sort": "-x",
+      "title": "State"
+    },
+
+    "x": {
+      "field": "Loss",
+      "type": "quantitative",
+      "title": "Loss"
+    },
+
+    "color": {
+      "field": "Loss",
+      "type": "quantitative",
+      "scale": {
+        "scheme": "blues"
+      }
+    },
+
+    "tooltip": true
+  }
+}

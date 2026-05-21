@@ -1,0 +1,46 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "title": "Flood Events Heatmap",
+
+  "width": "container",
+  "height": 300,
+
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "flood_data.csv"
+  },
+
+  "mark": {
+    "type": "rect"
+  },
+
+  "encoding": {
+
+    "x": {
+      "field": "Year",
+      "type": "ordinal",
+      "title": "Year"
+    },
+
+    "y": {
+      "field": "State",
+      "type": "nominal",
+      "title": "State"
+    },
+
+    "color": {
+      "field": "FloodEvents",
+      "type": "quantitative",
+      "scale": {
+        "scheme": "blues"
+      },
+      "title": "Flood Events"
+    },
+
+    "tooltip": true
+  }
+}
